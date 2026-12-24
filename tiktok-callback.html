@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><title>TikTok redirect...</title></head>
+<body>
+<p>Redirecting to Postiz...</p>
+<script>
+  const p = new URLSearchParams(window.location.search);
+  const code = p.get('code') || '';
+  const state = p.get('state') || '';
+  if (code) {
+    window.location.replace(
+      'http://localhost:3000/api/auth/integrations/tiktok/callback?code=' +
+      encodeURIComponent(code) + '&state=' + encodeURIComponent(state)
+    );
+  } else {
+    document.body.textContent = 'No code in URL. Error: ' + (p.get('error') || 'unknown');
+  }
+</script>
+</body>
+</html>
